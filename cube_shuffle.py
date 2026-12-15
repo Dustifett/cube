@@ -5,18 +5,16 @@ import random
 import secrets
 import argparse
 import enum
-algorithm = []
+algorithm = ""
 faces = ["U", "D", "L", "R", "F", "B"]
 # Ask the user how many moves to execute.
-num_moves = input("How many moves do you want? ")
+num_moves = int(input("How many moves do you want? "))
+counter = 0
 
 
-# Generate some random moves
-random = random.choice(faces)
-
-for faces, in num_moves:
-	for face, in faces:
-		algorithm += random
-
+while counter < num_moves:
+	for face in faces:
+		number_of = random.choice(faces)
+	algorithm += number_of
+	counter += 1
 print(algorithm)
-print(random)
