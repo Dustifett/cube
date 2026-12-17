@@ -37,13 +37,13 @@ def num_moves(my_cube):
 
 def scramble(moves, faces):
 	algorithm = ""
+	sub = ""
 	while moves > 0:
 		algorithm += random.choice(faces)
 		algorithm += random.choice(direction)
-		new_rithm = re.sub(r"[A-Z]*", "r ", algorithm)
+		sub = re.sub(r"([A-Z]')|([A-Z]2*)", r"\0\1\2 ", algorithm)
 		moves -= 1
-	return algorithm
-	return new_rithm
+	return sub
 
 result = scramble(moves, faces)
 print("Here is the test {}".format(result))
@@ -51,9 +51,7 @@ print("Here is the test {}".format(result))
 def main():
 	my_cube = size()
 	moves = num_moves(my_cube)
-	algorithm = scramble(moves, faces)
-	print(f"Here's your algorithm:\n{algorithm}")
-	print(new_rithm)
-
+	sub = scramble(moves, faces)
+	print(f"Here's your algorithm:\n{sub}")
 
 main()
