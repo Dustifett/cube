@@ -2,6 +2,7 @@
 
 # Import the modules I will need.
 import random
+import re
 
 faces = ["U", "D", "L", "R", "F", "B"]
 direction = ["", "'", "2"]
@@ -38,8 +39,11 @@ def scramble(moves, faces):
 	algorithm = ""
 	while moves > 0:
 		algorithm += random.choice(faces)
+		algorithm += random.choice(direction)
+		new_rithm = re.sub(r"[A-Z]*", "r ", algorithm)
 		moves -= 1
 	return algorithm
+	return new_rithm
 
 result = scramble(moves, faces)
 print("Here is the test {}".format(result))
@@ -49,6 +53,7 @@ def main():
 	moves = num_moves(my_cube)
 	algorithm = scramble(moves, faces)
 	print(f"Here's your algorithm:\n{algorithm}")
+	print(new_rithm)
 
 
 main()
