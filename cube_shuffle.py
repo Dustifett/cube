@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 
-# Import the modules I will need.
+# Import the needed modules
 import random
 import re
 
 faces = ["U", "D", "L", "R", "F", "B"]
+faces4 = ["U", "D", "L", "R", "F", "B", "Uw", "Dw", "Lw", "Rw", "Fw", "Bw"]
 direction = ["", "'", "2"]
 my_cube = ""
 cube = ["2x2x2", "3x3x3", "4x4x4"]
@@ -35,23 +36,26 @@ def num_moves(my_cube):
 		moves = 20
 	return moves
 
-def scramble(moves, faces):
+def scramble(moves, faces, my_cube):
 	algorithm = ""
 	sub = ""
 	while moves > 0:
-		algorithm += random.choice(faces)
-		algorithm += random.choice(direction)
-		sub = re.sub(r"([A-Z]')|([A-Z]2*)", r"\0\1\2 ", algorithm)
+		if my_cube == "4x4x4":
+			algorithm += random.choice(faces4)
+			algorithm += random.choice(direction)
+			sub = re.sub(r"([A-Z])|([A-Z])'|([A-Z])2", r"\0 \1", algorithm)
+
+		else:
+			algorithm += random.choice(faces)
+			algorithm += random.choice(direction)
+			sub = re.sub(r"([A-Z]')|([A-Z]2*)", r"\0\1\2 ", algorithm)
 		moves -= 1
 	return sub
-
-result = scramble(moves, faces)
-print("Here is the test {}".format(result))
 
 def main():
 	my_cube = size()
 	moves = num_moves(my_cube)
-	sub = scramble(moves, faces)
+	sub = scramble(moves, faces, my_cube)
 	print(f"Here's your algorithm:\n{sub}")
 
 main()
