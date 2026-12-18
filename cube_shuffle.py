@@ -15,13 +15,13 @@ def size():
 	my_cube = ""
 	for x in puzzle:
 		if x == "1":
-			print(f"You selected {cube[0]}.")
+			print("\n" + "=" * 22 + "\n" + f"You selected {cube[0]}.")
 			my_cube = cube[0]
 		elif x == "2":
-			print(f"You selected {cube[1]}.")
+			print("\n" + "=" * 22 + "\n" + f"You selected {cube[1]}.")
 			my_cube = cube[1]
 		elif x == "3":
-			print(f"You selected {cube[2]}.")
+			print("\n" + "=" * 22 + "\n" + f"You selected {cube[2]}.")
 			my_cube = cube[2]			
 		else:
 			None
@@ -55,6 +55,6 @@ def main():
 	my_cube = size()
 	moves = num_moves(my_cube)
 	algorithm = scramble(moves, faces, my_cube)
-	print("Here's your algorithm:".join("=")*30 + (f"\n{algorithm}"))
+	print("=" * 22 + "\n" + "Here's your algorithm:" + "\n" + "=" * 22 + (f"\n{algorithm}"))
 
 main()
