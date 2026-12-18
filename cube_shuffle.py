@@ -2,14 +2,15 @@
 
 # Import the needed modules
 import random
+
 # The variables
 faces = ["U", "D", "L", "R", "F", "B"]
 faces4 = ["U", "D", "L", "R", "F", "B", "Uw", "Dw", "Lw", "Rw", "Fw", "Bw"]
 direction = ["", "'", "2"]
 cube = ["2x2x2", "3x3x3", "4x4x4"]
 
+# Ask the user what size cube they are using.
 def size():
-	# Get the type of cube
 	puzzle = input(f"Type the number of your cube from below: \n1 {cube[0]}\n2 {cube[1]}\n3 {cube[2]}\n")
 	my_cube = ""
 	for x in puzzle:
@@ -26,13 +27,18 @@ def size():
 			None
 	return my_cube
 
+# Determine how many moves are needed to shuffle, based off size of cube.
 def num_moves(my_cube):
 	# Get the number of moves to be generated
 	moves = 0
 	if my_cube == "4x4x4":
-		moves = 40
+		moves = 45
+	elif my_cube == "3x3x3":
+		moves = 35
+	elif my_cube == "2x2x2":
+		moves = 25
 	else:
-		moves = 20
+		print(f"Sorry, {my_cube} isn't an option!")
 	return moves
 
 def scramble(moves, faces, my_cube):
