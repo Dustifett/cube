@@ -2,6 +2,8 @@
 
 # Import the needed modules
 import random
+import sys
+import os
 
 # The variables
 faces = ["U", "D", "L", "R", "F", "B"]
@@ -24,7 +26,7 @@ def size():
 			print("\n" + "=" * 22 + "\n" + f"You selected {cube[2]}.")
 			my_cube = cube[2]			
 		else:
-			None
+			sys.exit("Sorry, that isn't supported!\nPlease make a selection from the list above.")
 	return my_cube
 
 # Determine how many moves are needed to shuffle, based off size of cube.
@@ -37,8 +39,6 @@ def num_moves(my_cube):
 		moves = 35
 	elif my_cube == "2x2x2":
 		moves = 25
-	else:
-		print(f"Sorry, {my_cube} isn't an option!")
 	return moves
 
 def scramble(moves, faces, my_cube):
@@ -53,6 +53,7 @@ def scramble(moves, faces, my_cube):
 
 def main():
 	my_cube = size()
+	os.system("clear")
 	moves = num_moves(my_cube)
 	algorithm = scramble(moves, faces, my_cube)
 	print("=" * 22 + "\n" + "Here's your algorithm:" + "\n" + "=" * 22 + (f"\n{algorithm}"))
