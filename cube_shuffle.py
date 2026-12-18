@@ -11,6 +11,15 @@ faces4 = ["U", "D", "L", "R", "F", "B", "Uw", "Dw", "Lw", "Rw", "Fw", "Bw"]
 direction = ["", "'", "2"]
 cube = ["2x2x2", "3x3x3", "4x4x4"]
 
+# Logic for clearing screen on any os.
+
+def clear_screen():
+	# To clear the screen on Windows check the OS name. If "nt" is returned use cls else use clear.
+	if os.name == "nt":
+		os.system("cls")
+	else:
+		os.system("clear")
+
 # Ask the user what size cube they are using.
 def size():
 	puzzle = input(f"Type the number of your cube from below: \n1 {cube[0]}\n2 {cube[1]}\n3 {cube[2]}\n")
@@ -53,7 +62,7 @@ def scramble(moves, faces, my_cube):
 
 def main():
 	my_cube = size()
-	os.system("clear")
+	clear_screen()
 	moves = num_moves(my_cube)
 	algorithm = scramble(moves, faces, my_cube)
 	print("=" * 22 + "\n" + "Here's your algorithm:" + "\n" + "=" * 22 + (f"\n{algorithm}"))
