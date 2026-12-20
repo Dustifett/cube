@@ -11,6 +11,23 @@ faces4 = ["U", "D", "L", "R", "F", "B", "Uw", "Dw", "Lw", "Rw", "Fw", "Bw"]
 direction = ["", "'", "2"]
 cube = ["2x2x2", "3x3x3", "4x4x4"]
 axes = {"U":"UD", "D":"UD","L":"RL", "R":"RL", "F":"FB", "B":"FB"}
+axes4 = {"U":"UD", "D":"UD", "L":"RL", "R":"RL", "F":"FB", "B":"FB", "Uw":"UD", "Dw":"UD", "Lw":"RL", "Rw":"RL", "Fw":"FB", "Bw":"FB"}
+
+# Ask the user what size cube they are using.
+def size():
+	puzzle = input(f"Please tell me what cube you have.\n\n1 Never mind, exit this script.\n2 I have a {cube[0]}.\n3 I have a {cube[1]}.\n4 I have a {cube[2]}.\n")
+	my_cube = ""
+	if puzzle == "1":
+			sys.exit("Sorry to see you go so soon. Was it something I said?")
+	elif puzzle == "2":
+		my_cube = cube[0]
+	elif puzzle == "3":
+		my_cube = cube[1]
+	elif puzzle == "4":
+		my_cube = cube[2]			
+	else:
+		sys.exit("Sorry, that isn't supported!\nPlease make a selection from the list above.")
+	return my_cube
 
 # Logic for clearing screen on any os.
 def clear_screen():
@@ -21,14 +38,15 @@ def clear_screen():
 		os.system("clear")
 
 # Logic for returning axis group for the face.
-def axis_of(faces):
-	return axes[faces[0]]
+def axis_of(face, my_cube):
+	if my_cube == "4x4x4":
+		return axes4[face]
+	return axes[face]
 
 # Determine what moves are allowed without redundancy.
-def valid_next_faces(faces, last_face, prev_face):
-	candidates = []
-	for f in faces:
-		candidates.append(f)
+def valid_next_faces(faces, last_face, prev_face, my_cube):
+	candidates = faces.copy()
+	
 	# Rule 1: can't repeat the last face.
 	filtered_candidates = []
 	for f in candidates:
@@ -36,34 +54,16 @@ def valid_next_faces(faces, last_face, prev_face):
 			filtered_candidates.append(f)
 	candidates = filtered_candidates
 	# Rule 2: If last two faces share an axis, the next must be a different axis.
-	if prev_face and axis_of(last_face) == axis_of(prev_face):
-		bad_axis = axis_of(last_face)
-		filtered_candidates2 = []
-		for f in candidates:
-			if axis_of(f) != bad_axis:
-				filtered_candidates2.append(f)
-		candidates = filtered_candidates2
+	bad_axis = None
+	if prev_face and last_face:
+		if axis_of(last_face, my_cube) == axis_of(prev_face, my_cube):
+			bad_axis = axis_of(last_face, my_cube)
+			filtered_candidates2 = []
+			for f in candidates:
+				if axis_of(f, my_cube) != bad_axis:
+					filtered_candidates2.append(f)
+			candidates = filtered_candidates2
 	return candidates
-
-# Ask the user what size cube they are using.
-def size():
-	puzzle = input(f"Please tell me what cube you have.\n\n1 Never mind, exit this script.\n2 I have a {cube[0]}.\n3 I have a {cube[1]}.\n4 I have a {cube[2]}.\n")
-	my_cube = ""
-	for x in puzzle:
-		if x == "1":
-			sys.exit("Sorry to see you go so soon. Was it something I said?")
-		elif x == "2":
-			print("\n" + "=" * 28 + "\n" + f"You selected {cube[0]}.")
-			my_cube = cube[0]
-		elif x == "3":
-			print("\n" + "=" * 28 + "\n" + f"You selected {cube[1]}.")
-			my_cube = cube[1]
-		elif x == "4":
-			print("\n" + "=" * 28 + "\n" + f"You selected {cube[2]}.")
-			my_cube = cube[2]			
-		else:
-			sys.exit("Sorry, that isn't supported!\nPlease make a selection from the list above.")
-	return my_cube
 
 # Determine how many moves are needed to shuffle, based off size of cube.
 def num_moves(my_cube):
@@ -79,38 +79,25 @@ def num_moves(my_cube):
 
 def scramble(moves, faces, my_cube):
 	algorithm = []
-	last_face = []
-	prev_face = []
-	if my_cube != "4x4x4":
-		while moves > 0:
-			if algorithm:
-				last_face = algorithm[-1][0]
-			else:
-				None
-			if len(algorithm) >= 2:
-				prev_face = algorithm[-2][0]
-			else:
-				None
-			pool = valid_next_faces(faces, last_face, prev_face)
-			face = random.choice(pool)
-			dir = random.choice(direction)
-			algorithm.append(face + dir)
-			moves -= 1
-	elif my_cube == "4x4x4":
-		while moves > 0:
-			if algorithm:
-				last_face = algorithm[-1][0]
-			else:
-				None
-			if len(algorithm) >= 2:
-				prev_face = algorithm[-2][0]
-			else:
-				None
-			pool = valid_next_faces(faces4, last_face, prev_face)
-			face = random.choice(pool)
-			dir = random.choice(direction)
-			algorithm.append(face + dir)
-			moves -= 1
+	last_face = None
+	prev_face = None
+	if my_cube == "4x4x4":
+		faces = faces4
+	while moves > 0:
+		if len(algorithm) >= 2:
+			prev_face = algorithm[-2][0:-1] if algorithm[-2].endswith(("'", "2")) else algorithm[-2]
+		else:
+			prev_face = None
+		if algorithm:
+			last_face = algorithm[-1][0:-1] if algorithm[-1].endswith(("'", "2")) else algorithm[-1]
+		else:
+			last_face = None
+		pool = valid_next_faces(faces, last_face, prev_face, my_cube)
+		face = random.choice(pool)
+		dir = random.choice(direction)
+		algorithm.append(face + dir)
+		moves -= 1
+	
 	return " ".join(algorithm)
 
 def main():
