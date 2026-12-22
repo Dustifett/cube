@@ -108,7 +108,3 @@ def main():
 	print("=" * 28 + "\n" + f"Here's your algorithm: {my_cube}" + "\n" + "=" * 28 + (f"\n{algorithm}"))
 
 main()
-
-
-# prev_face = algorithm[-2][0:-1] if algorithm[-2].endswith(("'", "2")) else algorithm[-2]
-# last_face = algorithm[-1][0:-1] if algorithm[-1].endswith(("'", "2")) else algorithm[-1]
