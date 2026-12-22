@@ -7,11 +7,11 @@ import os
 
 # The variables
 faces = ["U", "D", "L", "R", "F", "B"]
-faces4 = ["U", "D", "L", "R", "F", "B", "Uw", "Dw", "Lw", "Rw", "Fw", "Bw"]
+faces_4 = ["U", "D", "L", "R", "F", "B", "Uw", "Dw", "Lw", "Rw", "Fw", "Bw"]
 direction = ["", "'", "2"]
 cube = ["2x2x2", "3x3x3", "4x4x4"]
 axes = {"U":"UD", "D":"UD","L":"RL", "R":"RL", "F":"FB", "B":"FB"}
-axes4 = {"U":"UD", "D":"UD", "L":"RL", "R":"RL", "F":"FB", "B":"FB", "Uw":"UD", "Dw":"UD", "Lw":"RL", "Rw":"RL", "Fw":"FB", "Bw":"FB"}
+axes_4 = {"U":"UD", "D":"UD", "L":"RL", "R":"RL", "F":"FB", "B":"FB", "Uw":"UD", "Dw":"UD", "Lw":"RL", "Rw":"RL", "Fw":"FB", "Bw":"FB"}
 
 # Ask the user what size cube they are using.
 def size():
@@ -40,7 +40,7 @@ def clear_screen():
 # Logic for returning axis group for the face.
 def axis_of(face, my_cube):
 	if my_cube == "4x4x4":
-		return axes4[face]
+		return axes_4[face]
 	return axes[face]
 
 # Determine what moves are allowed without redundancy.
@@ -82,7 +82,7 @@ def scramble(moves, faces, my_cube):
 	last_face = None
 	prev_face = None
 	if my_cube == "4x4x4":
-		faces = faces4
+		faces = faces_4
 	while moves > 0:
 		if len(algorithm) >= 2:
 			prev_face = algorithm[-2][0:-1] if algorithm[-2].endswith(("'", "2")) else algorithm[-2]
