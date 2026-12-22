@@ -85,19 +85,11 @@ def scramble(moves, faces, my_cube):
 		faces = faces4
 	while moves > 0:
 		if len(algorithm) >= 2:
-			if algorithm[-2].endswith(("'", "2")):
-				prev_face = algorithm[-2][0:-1] + algorithm[-2][0]
-			else:
-				prev_face = algorithm[-2] + algorithm[-2] + "w"
+			prev_face = algorithm[-2][0:-1] if algorithm[-2].endswith(("'", "2")) else algorithm[-2]
 		else:
 			prev_face = None
 		if algorithm:
-			if algorithm[-1].endswith(("'", "2")):
-				last_face = algorithm[-1][0:-1] + algorithm[-1][0]
-				if last_face.endswith(("w")):
-					last_face += algorithm[-1] + algorithm[-1][0]
-				else:
-					last_face = algorithm[-1] + algorithm[-1] + "w"
+			last_face = algorithm[-1][0:-1] if algorithm[-1].endswith(("'", "2")) else algorithm[-1]
 		else:
 			last_face = None
 		pool = valid_next_faces(faces, last_face, prev_face, my_cube)
