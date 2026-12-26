@@ -12,6 +12,7 @@ direction = ["", "'", "2"]
 cube = ["2x2x2", "3x3x3", "4x4x4"]
 axes = {"U":"UD", "D":"UD","L":"RL", "R":"RL", "F":"FB", "B":"FB"}
 axes_4 = {"U":"UD", "D":"UD", "L":"RL", "R":"RL", "F":"FB", "B":"FB", "Uw":"UD", "Dw":"UD", "Lw":"RL", "Rw":"RL", "Fw":"FB", "Bw":"FB"}
+face_families = {"U": "U", "Uw": "U","D": "D", "Dw": "D", "L": "L", "Lw": "L","R": "R", "Rw": "R","F": "F", "Fw": "F","B": "B", "Bw": "B"}
 
 # Ask the user what size cube they are using.
 def size():
@@ -43,26 +44,45 @@ def axis_of(face, my_cube):
 		return axes_4[face]
 	return axes[face]
 
+# Identify the face relation without relying on notation
+def get_face_family(face, my_cube):
+	if my_cube == "4x4x4":
+		return face_families[face]
+	return face
+
 # Determine what moves are allowed without redundancy.
 def valid_next_faces(faces, last_face, prev_face, my_cube):
 	candidates = faces.copy()
 	
-	# Rule 1: can't repeat the last face.
+	# Rule 1: can't repeat the last face family.
 	filtered_candidates = []
-	for f in candidates:
-		if f != last_face:
-			filtered_candidates.append(f)
-	candidates = filtered_candidates
-	# Rule 2: If last two faces share an axis, the next must be a different axis.
+	if last_face:
+		last_family = get_face_family(last_face, my_cube)
+		for f in candidates:
+			if get_face_family(f, my_cube) != last_family:
+				filtered_candidates.append(f)
+		candidates = filtered_candidates
+
+	# Rule 2: Don't repeat face families within three consecutive moves.
+	filtered_candidates2 = []
+	if prev_face:
+		prev_family = get_face_family(prev_face, my_cube)
+		for f in candidates:
+			if get_face_family(f, my_cube) != prev_family:
+				filtered_candidates2.append(f)
+		candidates = filtered_candidates2
+
+
+	# Rule 3: If last two faces share an axis, the next must be a different axis.
 	bad_axis = None
 	if prev_face and last_face:
 		if axis_of(last_face, my_cube) == axis_of(prev_face, my_cube):
 			bad_axis = axis_of(last_face, my_cube)
-			filtered_candidates2 = []
+			filtered_candidates3 = []
 			for f in candidates:
 				if axis_of(f, my_cube) != bad_axis:
-					filtered_candidates2.append(f)
-			candidates = filtered_candidates2
+					filtered_candidates3.append(f)
+			candidates = filtered_candidates3
 	return candidates
 
 # Determine how many moves are needed to shuffle, based off size of cube.
