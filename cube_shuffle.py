@@ -12,7 +12,7 @@ direction = ["", "'", "2"]
 cube = ["2x2x2", "3x3x3", "4x4x4"]
 axes = {"U":"UD", "D":"UD","L":"RL", "R":"RL", "F":"FB", "B":"FB"}
 axes_4 = {"U":"UD", "D":"UD", "L":"RL", "R":"RL", "F":"FB", "B":"FB", "Uw":"UD", "Dw":"UD", "Lw":"RL", "Rw":"RL", "Fw":"FB", "Bw":"FB"}
-face_families = {"U": "U", "Uw": "U","D": "D", "Dw": "D", "L": "L", "Lw": "L","R": "R", "Rw": "R","F": "F", "Fw": "F","B": "B", "Bw": "B"}
+face_families = {"U": ["U", "Uw"], "Uw": ["U", "Uw"],"D": ["D", "Dw"], "Dw": ["D", "Dw"], "L": ["L", "Lw"], "Lw": ["L", "Lw"],"R": ["R", "Rw"], "Rw": ["R", "Rw"],"F": ["F", "Fw"], "Fw": ["F", "Fw"],"B": ["B", "Bw"], "Bw": ["B", "Bw"]}
 
 # Ask the user what size cube they are using.
 def size():
