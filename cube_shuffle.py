@@ -10,8 +10,8 @@ faces = ["U", "D", "L", "R", "F", "B"]
 faces_4 = ["U", "D", "L", "R", "F", "B", "Uw", "Dw", "Lw", "Rw", "Fw", "Bw"]
 direction = ["", "'", "2"]
 cube = ["2x2x2", "3x3x3", "4x4x4"]
-axes = {"U":"UD", "D":"UD","L":"RL", "R":"RL", "F":"FB", "B":"FB"}
-axes_4 = {"U":"UD", "D":"UD", "L":"RL", "R":"RL", "F":"FB", "B":"FB", "Uw":"UD", "Dw":"UD", "Lw":"RL", "Rw":"RL", "Fw":"FB", "Bw":"FB"}
+axes = {"U":["U", "D"], "D":["D", "U"],"L":["L", "R"], "R":["R", "L"], "F":["F", "B"], "B":["B", "F"]}
+axes_4 = {"U":["U", "Uw", "D", "Dw"], "D":["D", "Dw", "U", "Uw"], "L":["L", "Lw", "R", "Rw"], "R":["R", "Rw", "L", "Lw"], "F":["F", "Fw", "B", "Bw"], "B":["B", "Bw", "F", "Fw"], "Uw":["Uw", "U", "Dw", "D"], "Dw":["Dw", "D", "Uw", "U"], "Lw":["Lw", "L", "Rw", "R"], "Rw":["Rw", "R", "Lw", "L"], "Fw":["Fw", "F", "Bw", "B"], "Bw":["Bw", "B", "Fw", "F"]}
 face_families = {"U": ["U", "Uw"], "Uw": ["U", "Uw"],"D": ["D", "Dw"], "Dw": ["D", "Dw"], "L": ["L", "Lw"], "Lw": ["L", "Lw"],"R": ["R", "Rw"], "Rw": ["R", "Rw"],"F": ["F", "Fw"], "Fw": ["F", "Fw"],"B": ["B", "Bw"], "Bw": ["B", "Bw"]}
 
 # Ask the user what size cube they are using.
