@@ -54,7 +54,7 @@ def get_face_family(face, my_cube):
 def valid_next_faces(faces, last_face, prev_face, my_cube):
 	candidates = faces.copy()
 	
-	# Rule 1: can't repeat the last face family.
+	# Rule 1: Can't repeat the last face family.
 	filtered_candidates = []
 	if last_face:
 		last_family = get_face_family(last_face, my_cube)
@@ -71,7 +71,6 @@ def valid_next_faces(faces, last_face, prev_face, my_cube):
 			if get_face_family(f, my_cube) != prev_family:
 				filtered_candidates2.append(f)
 		candidates = filtered_candidates2
-
 
 	# Rule 3: If last two faces share an axis, the next must be a different axis.
 	bad_axis = None
